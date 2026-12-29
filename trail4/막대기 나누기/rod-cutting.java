@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.Arrays;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -7,16 +8,15 @@ public class Main {
         for (int i = 0; i < n; i++) {
             profit[i] = sc.nextInt();
         }
-        int[][] memo = new int[n+1][n+1];
 
+        int[] memo = new int[n+1];
+        memo[0] = 0;
         for(int i = 1; i <= n; i++) {
             for(int j = 1; j <= n; j++) {
-                memo[j][i] = memo[j-1][i];
-                if(j <= i) {
-                    memo[j][i] = Math.max(memo[j][i], memo[j][i-j] + profit[j-1]);
-                }
+                if(i < j) continue;
+                memo[i] = Math.max(memo[i], memo[i-j]+profit[j-1]);
             }
         }
-        System.out.println(memo[n][n]);
+        System.out.println(memo[n]);
     }
 }
