@@ -16,17 +16,17 @@ public class Main {
         input();
         state = new int[4][n+1];
         for(int[] a : state) {
-            Arrays.fill(a, -1_000_000);
+            Arrays.fill(a, -1);
         }
         state[0][0] = 0;
 
         for(int i = 0; i < 4; i++) {
             int cnt = i;
             for(int j = 1; j <= n; j++) {
-                if(j >= 2) {
+                if(j >= 2 && state[i][j-2] != -1) {
                     state[i][j] = Math.max(state[i][j], state[i][j-2]+stairs[j-1]);
                 }
-                if(i > 0) {
+                if(i > 0 && state[i-1][j-1] != -1) {
                     state[i][j] = Math.max(state[i][j], state[i-1][j-1]+stairs[j-1]);
                 }
             }
