@@ -15,10 +15,14 @@ public class Main {
     public static void main(String[] args) throws IOException {
         input();
         int ans = Integer.MIN_VALUE;
-        for(int s = 0; s < N; s++) {
-            int cnt = arr[s] < 0 ? 1 : 0;
-            if(cnt > K) continue;
-            ans = Math.max(ans, DP(s, cnt));
+        memo = new int[N+1][K+1];
+
+        for(int i = 1; i <= N; i++) {
+            int used = arr[i-1] < 0 ? 1 : 0;
+            for(int c = used; c <= K; c++) {
+                memo[i][c] = arr[i-1] + Math.max(0, memo[i-1][c-used]);
+                ans = Math.max(ans, memo[i][c]);
+            }
         }
         System.out.println(ans);
     }
@@ -35,18 +39,5 @@ public class Main {
         }
         memo = new int[K+1][N+1];
         for(int[] a : memo) Arrays.fill(a, -1);
-    }
-
-    static int DP(int idx, int cnt) {
-        if(memo[cnt][idx] != -1) return memo[cnt][idx];
-
-        int best = arr[idx];
-        if(idx+1 < N) {
-            int next = cnt + (arr[idx+1] < 0 ? 1 : 0);
-            if(next <= K) {
-                best = Math.max(best, arr[idx] + DP(idx+1, next));
-            }
-        }
-        return memo[cnt][idx] = best;
     }
 }
